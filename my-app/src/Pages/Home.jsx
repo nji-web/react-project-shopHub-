@@ -1,5 +1,8 @@
+import {getProduct} from "../data/product";
+import { ProductCard } from "../component/ProductCard";
+import { Link } from "react-router-dom";
 export default function Home(){
-    const products = getProducts();
+    const products = getProduct();
     return(
         <div className="page">
             <div className="home-hero">
@@ -10,6 +13,11 @@ export default function Home(){
             </div>
             <div className="container">
                 <h2 className="page-title">Our Products</h2>
+                <div className="product-grid">
+                    {products.map((product) => (
+                      <ProductCard product={product} />
+                    ))}
+                </div>
             </div>
         </div>
     )
