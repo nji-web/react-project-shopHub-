@@ -1,4 +1,4 @@
-export default function Authentication(){
+export default function Auth(){
     return(
         <>
         
