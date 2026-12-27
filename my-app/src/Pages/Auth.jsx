@@ -1,10 +1,13 @@
 import {useForm} from "react-hook-form";
 import { useState } from "react";
+import { useContext } from "react";
+import AuthContext from "../context/AuthContext";
 export default function Auth(){
     const [mode,setMode] = useState("signup");
     const {register,handleSubmit,formState:{errors}} = useForm();
-    function onSubmit(){
-        alert("Signed up");
+    const {signUp} = useContext(AuthContext);
+    function onSubmit(data){
+        signUp(data.email,data.password);
     }
     return(
         <div className="page">
