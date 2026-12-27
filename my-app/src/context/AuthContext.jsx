@@ -21,12 +21,21 @@ export default function AuthContext({children}){
         setUser(email);
         return {success:true};
     }
-    function login(){
+    function login(email,password){
+            const users =JSON.parse(localStorage.getItem("users")) || "[]";
+            const user =users.find((user)=>user.email === email && user.password === password);
+            if(!user){
+                return {success: false, error: "Invalid email or password"};
+            }
 
+        localStorage.setItem("currentUserEmail", email);
+        setUser({email});
+
+        return { success: true};
     }
     function logout(){
         localStorage.removeItem("currentUserEmail");
         setUser(null);
     }
-    return <AuthContext.Provider value={{signUp,user}}>{children}</AuthContext.Provider>
+    return <AuthContext.Provider value={{signUp,logout,login}}>{children}</AuthContext.Provider>
 }
