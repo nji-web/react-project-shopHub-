@@ -5,7 +5,7 @@ import { createContext } from "react";
 export default function AuthContext({children}){
     const [user,setUser] = useState(null);
     function signUp(email,password){
-        const users =[];
+        const users =JSON.parse(localStorage.getItem("users")) || "[]";
 
         const newUser = {email,password};
         users.push(newUser);
