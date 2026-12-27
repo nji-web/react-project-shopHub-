@@ -3,16 +3,30 @@ import { createContext } from "react";
  const AuthContext = createContext(null);
 
 export default function AuthContext({children}){
-    const [user,setUser] = useState(null);
+    const [user,setUser] = useState(
+        localStorage.getItem("currentUser") ?
+        {email:localStorage.getItem("currentUser")} : null
+    );
     function signUp(email,password){
         const users =JSON.parse(localStorage.getItem("users")) || "[]";
+
+        if(users.find((user)=>user.email === email)){
+            return {success:false,message:"User already exists"};
+        }
 
         const newUser = {email,password};
         users.push(newUser);
         localStorage.setItem("users",JSON.stringify(users));
+        localStorage.setItem("currentUser",email);
+        setUser(email);
+        return {success:true};
     }
     function login(){
 
     }
-    return <AuthContext.Provider value={{signUp}}>{children}</AuthContext.Provider>
+    function logout(){
+        localStorage.removeItem("currentUserEmail");
+        setUser(null);
+    }
+    return <AuthContext.Provider value={{signUp,user}}>{children}</AuthContext.Provider>
 }
