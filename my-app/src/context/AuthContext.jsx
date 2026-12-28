@@ -1,16 +1,17 @@
-import { createContext } from "react";
+/* eslint-disable react/prop-types */
+import { createContext,useContext,useState } from "react";
 
  const AuthContext = createContext(null);
 
-export default function AuthContext({children}){
+export default function AuthProvider({children}){
     const [user,setUser] = useState(
         localStorage.getItem("currentUser") ?
         {email:localStorage.getItem("currentUser")} : null
     );
     function signUp(email,password){
-        const users =JSON.parse(localStorage.getItem("users")) || "[]";
+        const users =JSON.parse(localStorage.getItem("users")) || [];
 
-        if(users.find((user)=>user.email === email)){
+        if(users.find((u)=>u.email === email)){
             return {success:false,message:"User already exists"};
         }
 
@@ -22,8 +23,8 @@ export default function AuthContext({children}){
         return {success:true};
     }
     function login(email,password){
-            const users =JSON.parse(localStorage.getItem("users")) || "[]";
-            const user =users.find((user)=>user.email === email && user.password === password);
+            const users =JSON.parse(localStorage.getItem("users")) || [];
+            const user =users.find((u)=>u.email === email && u.password === password);
             if(!user){
                 return {success: false, error: "Invalid email or password"};
             }
@@ -37,5 +38,10 @@ export default function AuthContext({children}){
         localStorage.removeItem("currentUserEmail");
         setUser(null);
     }
-    return <AuthContext.Provider value={{signUp,logout,login}}>{children}</AuthContext.Provider>
+    return <AuthContext.Provider value={{signUp,logout,login,user}}>{children}</AuthContext.Provider>
+}
+export function useAuth() {
+  const context = useContext(AuthContext);
+
+  return context;
 }
