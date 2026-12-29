@@ -6,7 +6,7 @@ const {user,logout} = useAuth();
         <div className="navbar">
             <div className="navbar-contain">
                 <Link to="/" className="navbar-brand" >
-                    ShopHub
+                   <Njingum-Hub></Njingum-Hub>
                 </Link>
                 <div className="navbar-links">
                     <Link to="/" className="navbar-link">Home</Link>

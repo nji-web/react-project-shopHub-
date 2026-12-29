@@ -1,14 +1,14 @@
-import {getProduct} from "../data/product";
-import { ProductCard } from "../component/ProductCard";
-import { Link } from "react-router-dom";
+import {getProduct} from '../data/product';
+import ProductCard from '../component/ProductCard';
+
 export default function Home(){
     const products = getProduct();
     return(
         <div className="page">
             <div className="home-hero">
-                <h1 className="home-title">Welcome to ShopHub</h1>
+                <h1 className="home-title">Welcome to Njingum-Hub</h1>
                 <p className="home-subtitle">
-                    Discover mazing products at great prices
+                    Discover amazing products at great prices
                 </p>
             </div>
             <div className="container">
@@ -20,5 +20,5 @@ export default function Home(){
                 </div>
             </div>
         </div>
-    )
+    );
 }

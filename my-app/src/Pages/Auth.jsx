@@ -1,7 +1,6 @@
 import {useForm} from "react-hook-form";
 import { useState } from "react";
-import { useContext } from "react";
-import AuthContext from "../context/AuthContext";
+import {useAuth}from "../context/AuthContext";
 import { useNavigate } from "react-router-dom";
 export default function Auth(){
     const [mode,setMode] = useState("signup");
@@ -10,7 +9,7 @@ export default function Auth(){
     const navigate = useNavigate();
 
     const {register,handleSubmit,formState:{errors}} = useForm();
-    const {signUp,logout,login} = useContext(AuthContext);
+    const {signUp,logout,login} = useAuth();
     function onSubmit(data){
         setError(null);
         let result;

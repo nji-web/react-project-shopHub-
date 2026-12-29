@@ -1,11 +1,12 @@
 import {useNavigate, useParams } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { getProductById } from "../data/product";
-
+import { useCart } from "../context/CartContext";
 export default function ProductDetails(){
     const {id} = useParams();
     const navigate = useNavigate();
     const [product,setProduct] = useState(null);
+    const { cartItems, addToCart } = useCart();
     useEffect(()=>{
         const foundProduct = getProductById(id);
 
@@ -20,6 +21,12 @@ if(!product){
     return <h1>Loading......</h1>
 }
 
+const productInCart = cartItems.find((item) => item.id === product.id);
+
+const productQuantityLabel = productInCart
+    ? `(${productInCart.quantity})`
+    : "";
+
     return(
         <div className="page">
             <div className="container">
@@ -31,7 +38,9 @@ if(!product){
                         <div className="product-detail-name">{product.name}</div>
                         <div className="product-detail-price">{product.price}</div>
                         <div className="product-detail-description">{product.description}</div>
-                        <button className="btn btn-primary">Add to Cart</button>
+                        <button className="btn btn-primary" onClick={() => addToCart(product.id)}>
+                            Add to Cart {productQuantityLabel}
+                        </button>
                     </div>
                 </div>
             </div>
